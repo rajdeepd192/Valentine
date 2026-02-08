@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Ankita 💖 Be My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: 'Comic Sans MS', 'Arial', sans-serif;
+background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+overflow: hidden;
+}
+
+.card {
+background: white;
+padding: 35px;
+border-radius: 25px;
+text-align: center;
+box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+max-width: 90%;
+}
+
+h1 {
+margin-bottom: 25px;
+font-size: 28px;
+}
+
+.buttons {
+position: relative;
+height: 110px;
+}
+
+button {
+font-size: 18px;
+padding: 14px 30px;
+border-radius: 30px;
+border: none;
+cursor: pointer;
+transition: transform 0.15s ease;
+touch-action: manipulation;
+}
+
+#yes {
+background-color: #ff4d6d;
+color: white;
+box-shadow: 0 6px 15px rgba(255,77,109,0.5);
+}
+
+#no {
+background-color: #ddd;
+position: absolute;
+left: 150px;
+top: 0;
+}
+
+#response {
+display: none;
+margin-top: 25px;
+}
+
+#response h2 {
+color: #ff4d6d;
+margin-bottom: 10px;
+}
+
+#response img {
+width: 220px;
+border-radius: 15px;
+margin: 15px 0;
+}
+
+#response p {
+font-size: 22px;
+color: #ff4d6d;
+}
+
+canvas {
+position: fixed;
+top: 0;
+left: 0;
+pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Ankita, will you be my Valentine? 💘</h1>
+
+<div class="buttons">
+<button id="yes">Yes 💕</button>
+<button id="no">No</button>
+</div>
+
+<div id="response">
+<h2>Best decision ever 😘</h2>
+
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWw1Y3A5bTQxZGFtY2Z0ZW5xMTRtZTB4Nm9rY2Y0OHFmdnlvZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif"
+alt="Cute happy gif" />
+
+<p>Now you are stuck with me forever ❤️</p>
+</div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const response = document.getElementById("response");
+
+function moveNoButton() {
+const x = Math.random() * 320 - 160;
+const y = Math.random() * 160 - 80;
+noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*20-10}deg)`;
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+response.style.display = "block";
+launchConfetti();
+});
+
+// CONFETTI 🎊
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function launchConfetti() {
+for (let i = 0; i < 180; i++) {
+pieces.push({
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height,
+r: Math.random() * 6 + 4,
+dx: Math.random() * 5 - 2.5,
+dy: Math.random() * 5 + 2,
+color: `hsl(${Math.random() * 360}, 100%, 60%)`
+});
+}
+animateConfetti();
+}
+
+function animateConfetti() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+pieces.forEach(p => {
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fillStyle = p.color;
+ctx.fill();
+p.x += p.dx;
+p.y += p.dy;
+});
+requestAnimationFrame(animateConfetti);
+}
+</script>
+
+</body>
+</html>
